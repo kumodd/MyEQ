@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>My EQ</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">
+          <div class="bar bar-1"></div>
+          <div class="bar bar-2"></div>
+          <div class="bar bar-3"></div>
+        </div>
+        <h1>My EQ <span class="badge">MIXER</span></h1>
+      </div>
+      <div class="toggle-container">
+        <span id="toggleLabel" class="toggle-label">OFF</span>
+        <label class="switch">
+          <input type="checkbox" id="eqToggle">
+          <span class="slider round"></span>
+        </label>
+      </div>
+    </header>
+    
+    <div class="error-msg" id="errorMsg" style="display: none;"></div>
+    <div class="status-msg" id="statusMsg" style="display: none;">Capturing audio...</div>
+    
+    <div class="presets">
+      <button class="preset-btn" data-preset="flat">Flat</button>
+      <button class="preset-btn" data-preset="bassBoost">Bass</button>
+      <button class="preset-btn" data-preset="vocal">Vocal</button>
+      <button class="preset-btn" data-preset="treble">Treble</button>
+      <button class="preset-btn" data-preset="kumod">Kumod</button>
+    </div>
+    
+    <div class="mixer-panel" id="eqControls">
+      
+      <!-- Master Volume (Moved to first) -->
+      <div class="mixer-channel master">
+        <div class="channel-val highlight" id="val-masterGain">0</div>
+        <div class="slider-wrapper master-wrapper">
+          <div class="scale-marks">
+            <span>+6</span><span>0</span><span>-12</span>
+          </div>
+          <input type="range" id="slider-masterGain" class="eq-slider master-slider" min="-12" max="6" step="1" value="0">
+        </div>
+        <div class="channel-label">Out<br><span>VOLUME</span></div>
+      </div>
+      
+      <div class="mixer-divider"></div>
+
+      <!-- Bass -->
+      <div class="mixer-channel">
+        <div class="channel-val" id="val-bass">0</div>
+        <div class="slider-wrapper">
+          <div class="scale-marks">
+            <span>+12</span><span>0</span><span>-12</span>
+          </div>
+          <input type="range" id="slider-bass" class="eq-slider" min="-12" max="12" step="1" value="0">
+        </div>
+        <div class="channel-label">60Hz<br><span>BASS</span></div>
+      </div>
+      
+      <!-- Low Mid -->
+      <div class="mixer-channel">
+        <div class="channel-val" id="val-lowMid">0</div>
+        <div class="slider-wrapper">
+          <div class="scale-marks">
+            <span>+12</span><span>0</span><span>-12</span>
+          </div>
+          <input type="range" id="slider-lowMid" class="eq-slider" min="-12" max="12" step="1" value="0">
+        </div>
+        <div class="channel-label">250Hz<br><span>L.MID</span></div>
+      </div>
+      
+      <!-- Mid -->
+      <div class="mixer-channel">
+        <div class="channel-val" id="val-mid">0</div>
+        <div class="slider-wrapper">
+          <div class="scale-marks">
+            <span>+12</span><span>0</span><span>-12</span>
+          </div>
+          <input type="range" id="slider-mid" class="eq-slider" min="-12" max="12" step="1" value="0">
+        </div>
+        <div class="channel-label">1kHz<br><span>MID</span></div>
+      </div>
+      
+      <!-- High Mid -->
+      <div class="mixer-channel">
+        <div class="channel-val" id="val-highMid">0</div>
+        <div class="slider-wrapper">
+          <div class="scale-marks">
+            <span>+12</span><span>0</span><span>-12</span>
+          </div>
+          <input type="range" id="slider-highMid" class="eq-slider" min="-12" max="12" step="1" value="0">
+        </div>
+        <div class="channel-label">4kHz<br><span>H.MID</span></div>
+      </div>
+      
+      <!-- Treble -->
+      <div class="mixer-channel">
+        <div class="channel-val" id="val-treble">0</div>
+        <div class="slider-wrapper">
+          <div class="scale-marks">
+            <span>+12</span><span>0</span><span>-12</span>
+          </div>
+          <input type="range" id="slider-treble" class="eq-slider" min="-12" max="12" step="1" value="0">
+        </div>
+        <div class="channel-label">12kHz<br><span>TREBLE</span></div>
+      </div>
+      
+    </div>
+    
+    <footer>
+      <button id="resetBtn" class="reset-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+          <path d="M3 3v5h5"></path>
+        </svg>
+        Reset Mixer
+      </button>
+    </footer>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
